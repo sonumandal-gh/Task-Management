@@ -1,0 +1,29 @@
+<%- include('partials/head', { pageTitle, cssFile }) %>
+<body>
+  <%- include('partials/Nav') %>
+
+  <div class="container">
+    <h1>My Tasks</h1>
+
+    <% if (tasks.length === 0) { %>
+      <p>No tasks added yet 😴</p>
+    <% } %>
+
+    <ul class="task-list">
+      <% tasks.forEach(task => { %>
+        <li class="task-item">
+          <span><%= task.title %></span>
+          <div class="actions">
+            <a href="/task/edit/<%= task.id %>" class="edit">Edit</a>
+
+            <form action="/task/delete" method="POST" style="display:inline;">
+              <input type="hidden" name="id" value="<%= task.id %>">
+              <button type="submit" class="delete">Delete</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</body>
+</html>
